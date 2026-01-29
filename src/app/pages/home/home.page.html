@@ -1,0 +1,40 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>
+      Peor es nada Community App
+    </ion-title>
+    <ion-buttons slot="end">
+      <ion-button [routerLink]="['/crear-aviso']">
+        <ion-icon name="add-outline" slot="icon-only"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <div *ngIf="cargando" class="cargando">
+    <ion-spinner></ion-spinner>
+    <p>Cargando avisos...</p>
+  </div>
+
+  <div *ngIf="!cargando">
+    <div *ngIf="avisos.length === 0" class="sin-avisos">
+      <ion-icon name="newspaper-outline" size="large"></ion-icon>
+      <h3>No hay avisos aún</h3>
+      <p>Crea el primer aviso para tu comunidad!</p>
+      <ion-button [routerLink]="['/crear-aviso']" color="primary">
+        Crear Primer Aviso
+      </ion-button>
+    </div>
+
+    <div *ngIf="avisos.length > 0">
+      <ion-list>
+        <app-aviso-card 
+          *ngFor="let aviso of avisos"
+          [aviso]="aviso"
+          (eliminar)="eliminarAviso($event)">
+        </app-aviso-card>
+      </ion-list>
+    </div>
+  </div>
+</ion-content>

@@ -1,9 +1,26 @@
-import type { CapacitorConfig } from '@capacitor/cli';
+import { CapacitorConfig } from '@capacitor/cli';
 
 const config: CapacitorConfig = {
-  appId: 'io.ionic.starter',
-  appName: 'peor-es-nada',
-  webDir: 'www'
+  appId: 'com.peoresnada.app',
+  appName: 'Peor es Nada',
+  webDir: 'www',
+  server: {
+    androidScheme: 'https'
+  },
+  plugins: {
+    Camera: {
+      android: {
+        allowEdit: false,
+        saveToGallery: true,
+        correctOrientation: true
+      },
+      ios: {
+        allowEdit: false,
+        saveToGallery: true,
+        correctOrientation: true
+      }
+    }
+  }
 };
 
 export default config;

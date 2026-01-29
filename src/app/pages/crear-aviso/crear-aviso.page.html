@@ -1,0 +1,92 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Publicar nuevo Aviso</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <form [formGroup]="avisoForm" (ngSubmit)="onSubmit()">
+    <!--titulo -->
+    <ion-item>
+      <ion-label position="floating">Título *</ion-label>
+      <ion-input 
+        formControlName="titulo" 
+        type="text" 
+        placeholder="Ej: Mascota perdida en calle principal">
+      </ion-input>
+    </ion-item>
+    
+    <ion-text color="danger" *ngIf="titulo?.invalid && titulo?.touched">
+      <small *ngIf="titulo?.errors?.['required']">El título es obligatorio</small>
+      <small *ngIf="titulo?.errors?.['minlength']">Mínimo 5 caracteres</small>
+    </ion-text>
+
+    <!--categoría -->
+    <ion-item>
+      <ion-label position="floating">Categoría *</ion-label>
+      <ion-select formControlName="categoria" placeholder="Selecciona una categoría">
+        <ion-select-option *ngFor="let categoria of categorias" [value]="categoria">
+          {{ categoria }}
+        </ion-select-option>
+      </ion-select>
+    </ion-item>
+    
+    <ion-text color="danger" *ngIf="categoria?.invalid && categoria?.touched">
+      <small *ngIf="categoria?.errors?.['required']">La categoría es obligatoria</small>
+    </ion-text>
+
+    <!--descripcion -->
+    <ion-item>
+      <ion-label position="floating">Descripción *</ion-label>
+      <ion-textarea 
+        formControlName="descripcion" 
+        rows="6"
+        placeholder="Describa el aviso con detalles...">
+      </ion-textarea>
+    </ion-item>
+    
+    <ion-text color="danger" *ngIf="descripcion?.invalid && descripcion?.touched">
+      <small *ngIf="descripcion?.errors?.['required']">La descripción es obligatoria</small>
+      <small *ngIf="descripcion?.errors?.['minlength']">Mínimo 20 caracteres</small>
+    </ion-text>
+
+    <!--foto -->
+    <div class="foto-section">
+      <ion-label class="foto-label">Añadir Foto (opcional)</ion-label>
+      
+      <div *ngIf="imagenPreview" class="foto-preview">
+        <ion-img [src]="imagenPreview" alt="Vista previa"></ion-img>
+        <ion-button color="danger" size="small" (click)="quitarFoto()">
+          <ion-icon name="trash-outline"></ion-icon>
+          Quitar
+        </ion-button>
+      </div>
+      
+      <div class="foto-buttons">
+        <ion-button expand="block" color="medium" (click)="tomarFoto()">
+          <ion-icon name="camera-outline" slot="start"></ion-icon>
+          Tomar Foto
+        </ion-button>
+        
+        <ion-button expand="block" color="medium" (click)="seleccionarFoto()">
+          <ion-icon name="image-outline" slot="start"></ion-icon>
+          Seleccionar Foto
+        </ion-button>
+      </div>
+    </div>
+
+    <!--boton enviar -->
+    <ion-button 
+      expand="block" 
+      type="submit" 
+      color="primary" 
+      [disabled]="avisoForm.invalid"
+      class="submit-button">
+      <ion-icon name="paper-plane-outline" slot="start"></ion-icon>
+      Publicar Aviso
+    </ion-button>
+  </form>
+</ion-content>
